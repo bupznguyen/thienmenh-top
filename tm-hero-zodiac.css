@@ -1,0 +1,52 @@
+.tm-correct-zodiac{position:absolute;z-index:1;left:1.3%;top:48%;width:clamp(250px,25vw,400px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;filter:drop-shadow(0 0 22px rgba(140,91,235,.2));opacity:.88}
+.tm-correct-zodiac svg{display:block;width:100%;height:100%;overflow:visible}
+.hero .hero-text{z-index:2}
+@media(max-width:1000px){.tm-correct-zodiac{width:250px;left:-65px;opacity:.5}}
+@media(max-width:760px){.tm-correct-zodiac{display:none}}
+
+/* Lightweight hero: reuse the existing WebP; animate only transforms/opacity. */
+.hero.tm-mystic-hero{isolation:isolate;min-height:630px;border-block:1px solid rgba(224,193,130,.23);background:#0b0d24}
+.hero.tm-mystic-hero>img{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center 53%;transform:none!important;z-index:-3}
+.hero.tm-mystic-hero:after{z-index:-2;pointer-events:none;background:radial-gradient(ellipse 45% 95% at 50% 44%,rgba(9,10,30,.75),rgba(9,10,30,.38) 56%,transparent 100%),linear-gradient(0deg,#0a0d24 0%,rgba(10,13,36,.32) 18%,transparent 58%,rgba(10,13,36,.15))}
+.hero.tm-mystic-hero .hero-text{position:relative;inset:auto;min-height:inherit;padding:64px 32px 68px;z-index:2;gap:0;max-width:1400px;margin:auto}
+.hero.tm-mystic-hero .hero-kicker{display:flex;align-items:center;justify-content:center;gap:20px;max-width:100%;font:500 .64rem/1.8 'Be Vietnam Pro',sans-serif;letter-spacing:.22em;color:#e4c68b;margin:0 0 22px;text-shadow:0 2px 10px #06091b}
+.hero.tm-mystic-hero .hero-kicker:before,.hero.tm-mystic-hero .hero-kicker:after{content:"";height:1px;width:46px;flex:none;background:linear-gradient(90deg,transparent,#cfac68)}
+.hero.tm-mystic-hero .hero-kicker:after{transform:rotate(180deg)}
+.hero.tm-mystic-hero .mystic-title{position:relative;display:flex;flex-wrap:nowrap;justify-content:center;gap:.2em;max-width:100%;margin:0;padding:0 0 .08em;font:600 clamp(4.4rem,7.3vw,8.5rem)/1.18 'Noto Serif',serif;letter-spacing:.025em;color:#f1d89e;text-shadow:0 0 32px rgba(226,185,113,.15),0 3px 20px rgba(3,5,18,.7)}
+.mystic-title span{display:inline-block}
+/* A light veil breathes behind the letters; the actual text stays solid gold. */
+.hero.tm-mystic-hero .mystic-title:before{content:"";position:absolute;z-index:-1;inset:5% 0 -5%;border-radius:50%;background:radial-gradient(ellipse,rgba(205,163,240,.13),transparent 68%);opacity:.35;transform:scale(.92);animation:mystic-title-glow 7s ease-in-out infinite;animation-play-state:paused;pointer-events:none}
+.hero.tm-mystic-hero .mystic-divider{display:flex;align-items:center;justify-content:center;gap:18px;width:230px;margin:10px 0 20px;color:#ecd19b}
+.mystic-divider span{height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(226,193,130,.6))}
+.mystic-divider span:last-child{transform:rotate(180deg)}
+.mystic-divider svg{width:22px;height:22px;stroke:currentColor;stroke-width:1;fill:rgba(234,205,151,.15);animation:mystic-sigil 9s ease-in-out infinite;animation-play-state:paused}
+.hero.tm-mystic-hero .hero-tagline{max-width:760px;color:#f1dfba;font:500 clamp(1rem,1.4vw,1.28rem)/1.8 'Noto Serif',serif;letter-spacing:.01em;margin:0 0 12px;text-shadow:0 2px 10px #090b1d}
+.hero.tm-mystic-hero .hero-text>p{color:#d3cfe0;font-size:.86rem;line-height:1.9;max-width:510px;margin:0;text-shadow:0 2px 10px #090b1d}
+.hero.tm-mystic-hero .mystic-ctas{gap:14px;margin-top:28px;max-width:100%}
+.hero.tm-mystic-hero .mystic-ctas .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:13px 24px;font-size:.83rem;border-radius:12px;letter-spacing:0}
+.hero.tm-mystic-hero #ctaExplore{color:#302235;background:linear-gradient(115deg,#f0d9a6,#d3ad65);border-color:#ddc18a;box-shadow:0 7px 24px rgba(3,4,20,.28),inset 0 1px 0 rgba(255,250,224,.45)}
+.hero.tm-mystic-hero #ctaExplore:after{content:"↗";font-size:1rem;font-weight:400}
+.hero.tm-mystic-hero #ctaMyChart{color:#e8ddfa;background:rgba(35,25,61,.72);border-color:rgba(202,177,237,.55);box-shadow:inset 0 1px 0 rgba(236,222,255,.08),0 7px 24px rgba(3,4,20,.22)}
+.hero.tm-mystic-hero .hero-curve{opacity:.5;bottom:0;height:25px}
+.hero.tm-mystic-hero .tm-correct-zodiac{left:-65px;top:49%;width:310px;opacity:.34;filter:none;z-index:-1}
+.mystic-atmosphere{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.mystic-haze{position:absolute;inset:0;background:radial-gradient(ellipse at 36% 36%,rgba(112,78,160,.14),transparent 45%),radial-gradient(ellipse at 66% 68%,rgba(124,115,202,.11),transparent 44%);transform:translate3d(-1%,1%,0);opacity:.45;animation:mystic-haze-drift 16s ease-in-out infinite alternate;animation-play-state:paused}
+.mystic-orbit{position:absolute;width:560px;max-width:90%;aspect-ratio:1;left:50%;top:48%;transform:translate(-50%,-50%);opacity:.17;color:#d5b879}
+.mystic-orbit svg{width:100%;height:100%;overflow:visible;stroke:currentColor;stroke-width:.85}
+.mystic-orbit-outer,.mystic-orbit-inner{transform-origin:300px 300px;animation:mystic-orbit-turn 110s linear infinite;animation-play-state:paused}
+.mystic-orbit-inner{animation-duration:160s;animation-direction:reverse}
+.mystic-orbit-star{fill:currentColor}
+.mystic-mote{position:absolute;left:var(--mx);top:var(--my);width:3px;height:3px;border-radius:50%;background:#f7dfaa;box-shadow:0 0 6px rgba(247,223,170,.55);opacity:.2;transform:translate3d(0,8px,0);animation:mystic-mote-rise var(--md,8s) ease-in-out var(--ml,0s) infinite alternate;animation-play-state:paused}
+.mystic-mote:nth-of-type(3n){width:2px;height:2px;background:#d5c2f5}
+.hero[data-mystic-active=true] .mystic-haze,.hero[data-mystic-active=true] .mystic-orbit-outer,.hero[data-mystic-active=true] .mystic-orbit-inner,.hero[data-mystic-active=true] .mystic-mote,.hero[data-mystic-active=true] .mystic-divider svg,.hero.tm-mystic-hero[data-mystic-active=true] .mystic-title:before{animation-play-state:running}
+@keyframes mystic-title-glow{0%,100%{opacity:.3;transform:scale(.94)}50%{opacity:.85;transform:scale(1.04)}}
+@keyframes mystic-sigil{0%,100%{opacity:.5;transform:scale(.86) rotate(0deg)}50%{opacity:1;transform:scale(1.08) rotate(45deg)}}
+@keyframes mystic-haze-drift{from{opacity:.45;transform:translate3d(-1%,1%,0)}to{opacity:.8;transform:translate3d(1%,-1%,0)}}
+@keyframes mystic-orbit-turn{to{transform:rotate(360deg)}}
+@keyframes mystic-mote-rise{from{opacity:.14;transform:translate3d(-2px,10px,0)}to{opacity:.85;transform:translate3d(4px,-12px,0)}}
+@media(min-width:1700px){.hero.tm-mystic-hero{min-height:690px}.hero.tm-mystic-hero .tm-correct-zodiac{left:max(28px,calc((100vw - 2000px)/2));width:360px;opacity:.44}.hero.tm-mystic-hero .hero-text{padding-inline:32px}.hero.tm-mystic-hero .hero-kicker{font-size:.7rem;letter-spacing:.27em}.mystic-orbit{width:620px}.hero.tm-mystic-hero .hero-text>p{font-size:.9rem}}
+@media(max-width:1100px){.hero.tm-mystic-hero{min-height:590px}.hero.tm-mystic-hero .tm-correct-zodiac{left:-120px;width:270px;opacity:.2}.hero.tm-mystic-hero .hero-text{padding:56px 24px 64px}.hero.tm-mystic-hero .mystic-title{font-size:clamp(2.9rem,7.5vw,5.2rem)}.mystic-orbit{width:480px}.hero.tm-mystic-hero .hero-kicker{letter-spacing:.13em;font-size:.6rem;gap:14px}.hero.tm-mystic-hero .hero-kicker:before,.hero.tm-mystic-hero .hero-kicker:after{width:28px}}
+@media(max-width:600px){.hero.tm-mystic-hero{min-height:610px}.hero.tm-mystic-hero>img{object-position:58% center}.hero.tm-mystic-hero:after{background:radial-gradient(ellipse 100% 65% at 50% 42%,rgba(9,10,30,.74),rgba(9,10,30,.36) 73%,transparent),linear-gradient(0deg,#0a0d24,transparent 65%)}.hero.tm-mystic-hero .hero-text{padding:46px 24px 50px}.hero.tm-mystic-hero .hero-kicker{font-size:.53rem;letter-spacing:.1em;gap:10px;margin-bottom:24px;white-space:nowrap}.hero.tm-mystic-hero .hero-kicker:before,.hero.tm-mystic-hero .hero-kicker:after{width:18px}.hero.tm-mystic-hero .mystic-title{flex-direction:row;gap:.17em;align-items:center;white-space:nowrap;font-size:clamp(1.8rem,9.4vw,2.9rem);line-height:1.2;letter-spacing:.015em;padding:0 0 .05em}.hero.tm-mystic-hero .mystic-divider{margin:14px 0 18px;width:160px;gap:13px}.hero.tm-mystic-hero .hero-tagline{font-size:.92rem;line-height:1.9;max-width:300px;margin-bottom:12px}.hero.tm-mystic-hero .hero-text>p{font-size:.77rem;line-height:1.9;max-width:310px}.hero.tm-mystic-hero .mystic-ctas{gap:10px;margin-top:24px;width:min(100%,340px);flex-direction:column}.hero.tm-mystic-hero .mystic-ctas .btn{width:100%;min-height:46px;padding:11px 16px;font-size:.78rem}.mystic-orbit{max-width:none;width:350px;top:39%;opacity:.14}.mystic-mote:nth-of-type(n+7){display:none}.hero.tm-mystic-hero .tm-correct-zodiac{display:none}}
+html.rm .hero.tm-mystic-hero .mystic-haze,html.rm .hero .mystic-orbit-outer,html.rm .hero .mystic-orbit-inner,html.rm .hero .mystic-mote,html.rm .hero .mystic-divider svg,html.rm .hero.tm-mystic-hero .mystic-title:before{animation:none}
+html.paused .hero.tm-mystic-hero .mystic-haze,html.paused .hero .mystic-orbit-outer,html.paused .hero .mystic-orbit-inner,html.paused .hero .mystic-mote,html.paused .hero .mystic-divider svg,html.paused .hero.tm-mystic-hero .mystic-title:before{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.hero.tm-mystic-hero .mystic-haze,.hero .mystic-orbit-outer,.hero .mystic-orbit-inner,.hero .mystic-mote,.hero .mystic-divider svg,.hero.tm-mystic-hero .mystic-title:before{animation:none!important}}

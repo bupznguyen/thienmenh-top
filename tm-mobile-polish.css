@@ -1,0 +1,43 @@
+/* Phone/tablet refinements only. Desktop keeps the v49.11.1 layout. */
+@media (max-width:760px){
+ html{scroll-padding-top:80px;scroll-padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+ /* The header menu and bottom navigation already provide every tool. */
+ nav.tabs{display:none!important}
+ .wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+ .top-tools .search-input,
+ input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]):not([type=submit]):not([type=button]),
+ select,textarea{font-size:16px;min-width:0;max-width:100%}
+ .site-head .head-icon,.site-head .tm-menu>summary,.mobile-nav button{min-width:44px;min-height:44px;touch-action:manipulation}
+ .date-vn-shell .date-vn-button{top:1px;bottom:1px;width:44px;min-height:44px}
+ .feat-grid .fc-body{min-width:0;padding:18px 31px 24px 15px}
+ .feat-grid .fc-t{font-size:1rem;line-height:1.5;overflow-wrap:break-word}
+ .feat-grid .fc-d{font-size:.8125rem;line-height:1.75}
+ .feat-grid .fc-shop-wide .fc-body{padding:20px 31px 24px 15px}
+ .fairy-panel{
+  right:max(10px,env(safe-area-inset-right));
+  width:calc(100vw - max(10px,env(safe-area-inset-right)) - max(10px,env(safe-area-inset-left)));
+  bottom:calc(max(var(--tm-nav-bottom),env(safe-area-inset-bottom)) + var(--tm-keyboard) + 10px)!important;
+  height:min(620px,calc(var(--tm-vh) - max(var(--tm-nav-bottom),env(safe-area-inset-bottom)) - 24px));
+  max-height:calc(var(--tm-vh) - max(var(--tm-nav-bottom),env(safe-area-inset-bottom)) - 24px);
+  padding:16px;border-radius:24px;transition:none
+ }
+ .fairy-panel .fairy-close{top:8px;right:8px;width:44px;height:44px;min-height:44px}
+ .fairy-panel .fairy-head{padding-right:40px}
+ .fairy-panel .fairy-input{min-width:0;gap:8px}
+ .fairy-panel #fairyText{min-width:0;font-size:16px;min-height:44px}
+ .fairy-panel .fairy-body{overscroll-behavior:contain}
+}
+@media (max-width:600px){
+ .hero.tm-mystic-hero{min-height:560px}
+ .hero.tm-mystic-hero .hero-text{padding:38px 20px 42px}
+ .hero.tm-mystic-hero .hero-kicker{margin-bottom:20px}
+ .hero.tm-mystic-hero .mystic-title{white-space:nowrap;flex-wrap:nowrap}
+}
+@media (max-width:760px) and (max-height:550px){
+ .fairy-panel{padding:12px}
+ .fairy-panel .fairy-head{min-height:54px;padding-bottom:8px;gap:8px}
+ .fairy-panel .fairy-head .fh-av,.fairy-panel .fh-av img{width:36px;height:36px;flex-basis:36px}
+ .fairy-panel .fairy-head h3{font-size:1rem}
+ .fairy-panel .fairy-body{padding:8px 0}
+ .fairy-panel .fairy-hero{display:none}
+}

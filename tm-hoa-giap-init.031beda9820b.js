@@ -1,0 +1,1 @@
+window.TM_HOA.init();

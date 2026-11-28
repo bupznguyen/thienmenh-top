@@ -1,0 +1,7 @@
+# Image assets are excluded from this repo (see README)
+tarot-art/
+shop-assets/
+image-assets/
+ui-art/
+*.webp
+!og-image.jpg

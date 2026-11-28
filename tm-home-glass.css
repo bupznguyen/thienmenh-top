@@ -1,0 +1,85 @@
+/* V16: code-native animated artwork and a readable glass surface.
+   Animation is decorative, paused offscreen, and disabled for reduced motion. */
+.feat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.feat-grid .feat-card{--fc-glass-rgb:24,17,49;--fc-light-x:32%;--fc-light-y:12%;isolation:isolate;position:relative;min-height:150px;border:1px solid rgba(218,205,255,.25);border-top-color:rgba(255,243,219,.42);border-radius:23px;overflow:hidden;background:linear-gradient(122deg,rgba(241,226,255,.09),rgba(123,99,174,.025) 52%,rgba(226,198,129,.06)),rgba(var(--fc-glass-rgb),.88);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.025),0 12px 28px rgba(0,0,0,.16);transition:transform .35s cubic-bezier(.2,.7,.25,1),border-color .3s,box-shadow .35s}
+.feat-grid .feat-card:nth-child(-n+3){min-height:150px}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .feat-grid .feat-card{background:linear-gradient(122deg,rgba(241,226,255,.1),rgba(123,99,174,.035) 52%,rgba(226,198,129,.06)),rgba(var(--fc-glass-rgb),.61);-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%)}
+}
+.feat-grid .feat-card::before{content:'';position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 65% 110% at var(--fc-light-x) var(--fc-light-y),rgba(244,237,255,.13),transparent 72%);opacity:.5;transition:opacity .3s}
+.feat-grid .feat-card::after{content:'';position:absolute;inset:-40% -25%;z-index:3;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(236,224,255,.025) 45%,rgba(255,246,222,.22) 49%,rgba(227,221,255,.055) 53%,transparent 58%);transform:translateX(-105%) rotate(-7deg);transition:transform .8s ease}
+.feat-grid .fc-img{position:relative;flex:0 0 41%;max-width:41%;min-height:150px;overflow:hidden;background:linear-gradient(145deg,#281c4f,#111027)}
+.feat-grid .fc-img::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 35% 35%,rgba(194,158,255,.16),transparent 60%);mix-blend-mode:screen}
+.feat-grid .fc-img::after{z-index:2;background:linear-gradient(90deg,transparent 68%,rgba(var(--fc-glass-rgb),.65))}
+.feat-grid .fc-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.045);animation:fc-art-drift var(--fc-drift-duration,15s) ease-in-out infinite alternate;animation-delay:var(--fc-delay,0s);animation-play-state:paused;transform-origin:42% 50%;transition:filter .4s}
+.feat-grid .feat-card:nth-child(3n+2){--fc-drift-duration:18s;--fc-delay:-6s}
+.feat-grid .feat-card:nth-child(3n){--fc-drift-duration:16s;--fc-delay:-10s}
+.feat-grid .feat-card:nth-child(even) .fc-img img{animation-name:fc-art-drift-reverse}
+.feat-grid .fc-body{position:relative;z-index:2;justify-content:center;gap:9px;padding:20px 35px 24px 10px}
+.feat-grid .fc-t{font-size:clamp(1rem,1.4vw,1.28rem);line-height:1.45;color:#f0e9fa;text-shadow:0 1px 10px rgba(0,0,0,.22)}
+.feat-grid .fc-d{font-size:.79rem;line-height:1.85;color:#c6bddb}
+.feat-grid .fc-arrow{z-index:4;right:12px;bottom:12px;background:rgba(255,255,255,.025);border-color:rgba(233,211,158,.4);color:#e8d19e;transition:transform .3s,background .3s,border-color .3s}
+.fc-magic{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.fc-magic::before{content:'';position:absolute;left:17%;top:25%;width:4px;height:4px;border-radius:50%;background:#fff1bd;box-shadow:33px 36px 0 -1px #d9c6ff,72px -10px 0 -1px #fff1bd,20px 77px 0 -1px #e5d3ff,116px 44px 0 -1px #fff1bd;opacity:.25;animation:fc-motes 6.8s ease-in-out infinite alternate;animation-delay:var(--fc-delay,0s);animation-play-state:paused}
+.fc-magic::after{content:'✦';position:absolute;left:65%;top:25%;font-size:12px;line-height:1;color:#f7df9e;opacity:.15;text-shadow:0 0 12px rgba(245,214,143,.6);animation:fc-star-breathe 4.6s ease-in-out infinite;animation-delay:var(--fc-delay,0s);animation-play-state:paused}
+.feat-grid .fc-emblem{display:grid;place-items:center;position:absolute;left:50%;top:50%;width:76px;height:76px;transform:translate(-50%,-50%);z-index:3;border-radius:50%;color:#f6dda0;background:radial-gradient(circle,rgba(31,22,56,.88),rgba(31,22,56,.45) 65%,transparent 72%);filter:drop-shadow(0 4px 15px rgba(0,0,0,.4));pointer-events:none}
+.feat-grid .fc-emblem svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.feat-grid .fc-emblem-star{fill:rgba(247,221,155,.13);animation:fc-emblem-light 4s ease-in-out infinite;animation-play-state:paused}
+.feat-grid .fc-library .fc-img img{object-position:28% 58%;filter:brightness(.63) saturate(.68) sepia(.15)}
+.feat-grid .fc-library .fc-img::before{background:linear-gradient(135deg,rgba(90,55,160,.35),rgba(50,29,82,.25));mix-blend-mode:normal}
+.feat-grid .fc-library .fc-book-left{transform-origin:48px 66px;animation:fc-page-left 7s ease-in-out infinite;animation-play-state:paused}
+.feat-grid .fc-library .fc-book-right{transform-origin:48px 66px;animation:fc-page-right 7s ease-in-out infinite;animation-play-state:paused}
+.feat-grid .fc-shop-wide{grid-column:1/-1;min-height:186px;border-color:rgba(233,209,151,.45);background:radial-gradient(ellipse at 90% 10%,rgba(207,174,107,.1),transparent 65%),linear-gradient(120deg,rgba(118,87,179,.1),rgba(31,23,58,.66));box-shadow:inset 0 1px 0 rgba(255,245,210,.21),0 16px 34px rgba(0,0,0,.2)}
+.feat-grid .fc-shop-wide .fc-img{flex-basis:34%;max-width:34%;min-height:186px}
+.feat-grid .fc-shop-wide .fc-img img{object-position:55% 50%;filter:brightness(.76) saturate(.85)}
+.feat-grid .fc-shop-wide .fc-emblem{width:91px;height:91px}
+.feat-grid .fc-shop-wide .fc-body{padding:24px 68px 24px 24px;gap:10px}
+.feat-grid .fc-shop-wide .fc-t{font-size:clamp(1.3rem,2.1vw,1.85rem);color:#f3dfae}
+.fc-kicker{color:#d5bb85;font-size:.6rem;letter-spacing:.18em;line-height:1.8;font-weight:600}
+.fc-shop-meta{display:flex;flex-wrap:wrap;gap:6px;color:#b6a9c9;font-size:.68rem;line-height:1.9}
+.fc-shop-meta i{font-style:normal;color:#c3a871;margin-inline:2px}
+.feat-grid .fc-shop-wide .fc-arrow{width:36px;height:36px;right:20px;bottom:20px;font-size:1.05rem;background:rgba(201,166,90,.09)}
+.feat-grid .fc-motion-active .fc-img img,.feat-grid .fc-motion-active .fc-magic::before,.feat-grid .fc-motion-active .fc-magic::after,.feat-grid .fc-motion-active .fc-emblem-star,.feat-grid .fc-motion-active .fc-book-left,.feat-grid .fc-motion-active .fc-book-right{animation-play-state:running}
+@keyframes fc-art-drift{from{transform:scale(1.045) translate3d(-.7%,.2%,0)}to{transform:scale(1.105) translate3d(1.1%,-1.2%,0)}}
+@keyframes fc-art-drift-reverse{from{transform:scale(1.08) translate3d(.8%,-.5%,0)}to{transform:scale(1.045) translate3d(-.9%,.9%,0)}}
+@keyframes fc-motes{from{transform:translate3d(-2px,12px,0);opacity:.2}to{transform:translate3d(6px,-12px,0);opacity:.75}}
+@keyframes fc-star-breathe{0%,100%{transform:scale(.65) rotate(-12deg);opacity:.15}50%{transform:scale(1.2) rotate(12deg);opacity:.9}}
+@keyframes fc-emblem-light{0%,100%{fill:rgba(247,221,155,.06);opacity:.65}50%{fill:rgba(247,221,155,.36);opacity:1}}
+@keyframes fc-page-left{0%,100%{transform:skewY(0deg)}50%{transform:skewY(-3deg)}}
+@keyframes fc-page-right{0%,100%{transform:skewY(0deg)}50%{transform:skewY(3deg)}}
+@media(min-width:1600px){
+ .feat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+ .feat-grid .feat-card,.feat-grid .feat-card:nth-child(-n+3){min-height:180px}
+ .feat-grid .fc-img{min-height:180px;flex-basis:38%;max-width:38%}
+ .feat-grid .fc-body{padding:22px 32px 28px 16px}
+ .feat-grid .fc-d{font-size:.86rem;line-height:1.8}
+ .feat-grid .fc-shop-wide{grid-column:span 2}
+ .feat-grid .fc-shop-wide .fc-img{min-height:186px}
+}
+@media(hover:hover) and (pointer:fine){
+ .feat-grid .feat-card:hover,.feat-grid .feat-card:focus-visible{transform:translateY(-4px);border-color:rgba(247,226,178,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 40px rgba(0,0,0,.28),0 0 24px rgba(180,151,246,.09)}
+ .feat-grid .feat-card:hover::before{opacity:1}
+ .feat-grid .feat-card:hover::after,.feat-grid .feat-card:focus-visible::after{transform:translateX(105%) rotate(-7deg)}
+ .feat-grid .feat-card:hover .fc-arrow{transform:translateX(3px);background:rgba(226,198,129,.14);border-color:#e2c681}
+}
+@media(max-width:700px){
+ .feat-grid{grid-template-columns:1fr;gap:14px}.feat-grid .feat-card,.feat-grid .feat-card:nth-child(-n+3){min-height:136px;border-radius:20px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.feat-grid .fc-img{flex-basis:37%;max-width:37%;min-height:136px}.feat-grid .fc-body{padding:16px 31px 21px 12px;gap:7px}.feat-grid .fc-t{font-size:1.03rem;line-height:1.5}.feat-grid .fc-d{font-size:.75rem;line-height:1.8}.feat-grid .fc-emblem{width:66px;height:66px}.feat-grid .fc-shop-wide{min-height:186px}.feat-grid .fc-shop-wide .fc-img{flex-basis:34%;max-width:34%;min-height:186px}.feat-grid .fc-shop-wide .fc-body{padding:18px 32px 24px 12px;gap:8px}.feat-grid .fc-shop-wide .fc-t{font-size:1.16rem}.feat-grid .fc-shop-wide .fc-emblem{width:72px;height:72px}.fc-kicker{font-size:.5rem;letter-spacing:.1em}.fc-shop-meta{display:none}.feat-grid .fc-shop-wide .fc-arrow{width:26px;height:26px;right:10px;bottom:10px;font-size:.85rem}.feat-grid .feat-card::after{display:none}
+}
+html[data-theme=light] .feat-grid .feat-card{--fc-glass-rgb:246,241,255;background:linear-gradient(125deg,rgba(255,255,255,.75),rgba(230,221,243,.75));border-color:rgba(113,84,148,.26);border-top-color:rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 12px 28px rgba(65,43,93,.09)}
+html[data-theme=light] .feat-grid .fc-t{color:#3d2d55;text-shadow:none}html[data-theme=light] .feat-grid .fc-d{color:#60556f}html[data-theme=light] .feat-grid .fc-kicker{color:#806132}html[data-theme=light] .feat-grid .fc-shop-meta{color:#75647f}html[data-theme=light] .feat-grid .fc-arrow{color:#80612d;border-color:rgba(128,97,45,.4)}
+html.paused .feat-grid .fc-img img,html.paused .feat-grid .fc-magic::before,html.paused .feat-grid .fc-magic::after,html.paused .feat-grid .fc-emblem-star,html.paused .feat-grid .fc-book-left,html.paused .feat-grid .fc-book-right,html.tm-home-paused .feat-grid *{animation-play-state:paused!important}
+html.rm .feat-grid .fc-img img,html.rm .feat-grid .fc-emblem *,html.rm .feat-grid .fc-magic::before,html.rm .feat-grid .fc-magic::after{animation:none!important}html.rm .feat-grid .fc-magic{display:none}
+html.tm-home-paused .feat-grid *::before,html.tm-home-paused .feat-grid *::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.feat-grid .fc-img img,.feat-grid .fc-emblem *,.feat-grid .fc-magic::before,.feat-grid .fc-magic::after{animation:none!important}.feat-grid .fc-magic,.feat-grid .feat-card::after{display:none}.feat-grid .feat-card:hover{transform:none}}
+@media(prefers-contrast:more){.feat-grid .feat-card{background:#201535!important;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:#d4bc86}.feat-grid .fc-t{color:#fff!important}.feat-grid .fc-d{color:#eee!important}}
+@media(forced-colors:active){.feat-grid .feat-card{background:Canvas!important;border:1px solid ButtonText}.feat-grid .fc-t,.feat-grid .fc-d{color:ButtonText!important}.feat-grid .feat-card::before,.feat-grid .feat-card::after,.feat-grid .fc-magic{display:none}}
+
+/* A small, translucent gold shower; text and the native button stay above it. */
+.fc-gold-rain{position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:inherit;pointer-events:none;user-select:none}
+.fc-gold-drop{position:absolute;top:0;height:100%;width:var(--gold-size);opacity:0;pointer-events:none;animation:fc-gold-fall var(--gold-duration) linear var(--gold-delay) infinite;animation-play-state:paused}
+.fc-gold-drop svg{display:block;width:100%;height:auto;transform:rotate(var(--gold-angle));filter:blur(.35px);pointer-events:none}
+.feat-grid .fc-shop-wide.fc-motion-active .fc-gold-drop{animation-play-state:running}
+@keyframes fc-gold-fall{0%{transform:translate3d(0,-48px,0);opacity:0}12%{opacity:var(--gold-opacity)}78%{opacity:var(--gold-opacity)}100%{transform:translate3d(var(--gold-drift),100%,0);opacity:0}}
+@media(max-width:700px){.fc-gold-drop:nth-child(n+6){display:none;animation:none}.fc-gold-rain{opacity:.7}}
+html.rm .fc-gold-rain{display:none}
+@media(prefers-reduced-motion:reduce),(prefers-contrast:more),(forced-colors:active){.fc-gold-rain{display:none}.fc-gold-drop{animation:none}}

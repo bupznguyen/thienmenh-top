@@ -1,0 +1,7 @@
+{
+  "version": "50.1.1",
+  "name": "Ho so ngay sinh va ban Tu Vi, giu SEO hien tai",
+  "builtAt": "2026-11-09",
+  "base": "49.13.8",
+  "starPlacement": "enabled when a birth time is supplied"
+}

@@ -1,0 +1,142 @@
+/* Two font roles and a shared reading scale, v49.13.4. */
+:root {
+  --tm-font-body: 'Be Vietnam Pro', system-ui, sans-serif;
+  --tm-font-heading: 'Noto Serif', Georgia, serif;
+  --tm-text: 1rem;
+  --tm-small: .875rem;
+  --tm-caption: .8125rem;
+  --tm-heading-1: clamp(1.75rem, 3.2vw, 2.5rem);
+  --tm-heading-2: clamp(1.375rem, 2.4vw, 1.75rem);
+  --tm-heading-3: 1.25rem;
+}
+html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font-family: var(--tm-font-body) !important; font-size: var(--tm-text); line-height: 1.75; font-weight: 400; }
+button, input, select, textarea { font-family: var(--tm-font-body) !important; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--tm-font-heading) !important; font-weight: 600; line-height: 1.5; letter-spacing: normal; }
+main h1, .kt-paper h1 { font-size: var(--tm-heading-1); }
+main h2, .folk-hero h2, .kt-hero h2 { font-size: var(--tm-heading-2); }
+main h3, .folk-page h3 { font-size: var(--tm-heading-3); }
+main h4, main h5, main h6 { font-size: 1.125rem; }
+.kt-prose { font-family: var(--tm-font-body) !important; font-size: var(--kt-size, 16px); font-weight: 400; line-height: 1.85; }
+.kt-prose h2 { font-size: 1.25em; }
+.kt-prose section:first-child p:first-of-type::first-letter {
+  float: none; font: inherit; color: inherit; margin: 0;
+}
+.kt-dek, .kt-takeaway, .folk-lead, .folk-star-prayer, .tm-star-prayer,
+.folk-star-tablet, .tm-cal-reading p, .tm-cal-reading li { font-family: var(--tm-font-body) !important; }
+.kt-dek, .kt-takeaway, .folk-page p, .folk-page li,
+.tm-cal-reading p, .tm-cal-reading li, .tm-item p,
+.tarot-coach span, .tarot-synthesis p, .tm-context-body p { font-size: var(--tm-text); line-height: 1.85; }
+.kt-takeaway { text-align: left; font-style: normal; }
+.kt-meta, .kt-card-foot, .kt-count, .kt-font, .folk-small, .folk-caption,
+.tm-cal-small, .tm-cal-reading .tm-cal-note, .tm-cal-rule-badge, .kt-sources p {
+  font-size: var(--tm-caption) !important; line-height: 1.75 !important; letter-spacing: normal;
+}
+.kt-eyebrow, .folk-eyebrow, .tm-cal-eyebrow, .kt-card-top { font-size: var(--tm-caption); letter-spacing: .06em; }
+.kt-card p, .kt-toc a, .folk-cross a, .folk-page label,
+.kt-time, .tm-cal-event { font-size: var(--tm-small); line-height: 1.75; }
+.kt-prose, .kt-dek, .kt-takeaway, .kt-sources { max-width: 70ch; margin-inline: auto; }
+.kt-paper { --kt-size: 16px; }
+.kt-paper-head { padding-bottom: 22px; margin-bottom: 24px; }
+.kt-meta { margin-top: 12px; }
+.tm-reading-answer, .tm-reading-example, .tm-result-answer {
+  box-sizing: border-box; border: 1px solid var(--line, #bca46c55);
+  border-left: 3px solid var(--gold-bright, #c8a760);
+  border-radius: 12px; padding: 20px 22px; margin: 24px 0;
+  background: rgba(199, 170, 112, .07); color: inherit; min-width: 0;
+}
+.tm-reading-answer h2, .tm-reading-example h2, .tm-result-answer h4 {
+  margin: 0 0 12px; font-size: 1.25rem; line-height: 1.5; color: inherit;
+}
+.tm-reading-answer p, .tm-reading-example p, .tm-result-answer p {
+  margin: 0 0 12px; font-family: var(--tm-font-body); font-size: 1rem; line-height: 1.85;
+}
+.tm-reading-answer > p:first-of-type { font-weight: 500; }
+.tm-reading-answer ul { margin: 12px 0 0; padding-left: 1.25em; }
+.tm-reading-answer li { margin: 8px 0; font-size: 1rem; line-height: 1.85; }
+.tm-reading-answer p:last-child, .tm-reading-example p:last-child,
+.tm-result-answer p:last-child { margin-bottom: 0; }
+.tm-reading-label { display: block; font: 600 .8125rem/1.75 var(--tm-font-body); letter-spacing: .04em; margin-bottom: 8px; color: inherit; opacity: .85; }
+.kt-paper .tm-reading-answer, .kt-paper .tm-reading-example {
+  border-color: #a7864c66; border-left-color: #93703c; background: #9b76300a; color: #382f27;
+}
+body.tm-static-reading main > .tm-reading-answer,
+body.tm-static-reading main > .tm-reading-example { max-width: 72ch; }
+body.tm-static-reading main > p, body.tm-static-reading article > p,
+body.tm-static-reading article > section > p { max-width: 72ch; }
+.tm-reading-example { scroll-margin-top: 155px; }
+.tm-result-answer .tm-reading-label { color: var(--gold-bright, #d5b985); }
+.tm-result-answer details { margin: 12px 0 0; }
+.tm-result-answer summary { cursor: pointer; font-weight: 600; }
+#oracleResult .chart-reading-block p, #oracleResult .chart-details > p {
+  font-size: 1rem; line-height: 1.85; max-width: 70ch;
+}
+#oracleResult .chart-details > summary { cursor: pointer; font-size: 1rem; font-weight: 600; padding-block: 8px; }
+#oracleResult .chart-details[open] > summary { margin-bottom: 16px; }
+#oracleResult .kv small { font-size: .8125rem; line-height: 1.7; }
+@media (max-width: 700px) {
+  .tm-reading-answer, .tm-reading-example, .tm-result-answer { padding: 17px; margin-block: 20px; }
+  .kt-paper { padding-inline: 20px; }
+  .kt-paper-head { text-align: left; }
+  .kt-paper h1 { text-wrap: pretty; }
+  .kt-card h3 { font-size: 1.25rem; }
+}
+/* v49.13.6: focused polish, keeping the existing brand and component layout. */
+:root {
+  --tm-focus-ring: var(--gold-bright, #e8d1a2);
+  --tm-ui-radius: 18px;
+  --tm-ui-border: var(--line, #bca46c55);
+}
+html[data-theme=light] { --tm-focus-ring: #69438f; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--tm-focus-ring); outline-offset: 3px;
+}
+button:disabled, input:disabled, select:disabled, textarea:disabled {
+  cursor: not-allowed;
+}
+.tm-nav-icon {
+  display: inline-block; width: 20px; height: 20px; flex: 0 0 20px;
+  vertical-align: -.2em; pointer-events: none;
+}
+nav.tabs button > .tm-nav-icon { margin-right: 6px; }
+.mobile-nav .tm-nav-icon { width: 24px; height: 24px; }
+.hero.tm-mystic-hero .hero-tagline { margin-bottom: 16px; }
+.feat-grid .fc-t, .today-card-copy h3, .kt-card h3 { overflow-wrap: break-word; min-width: 0; }
+.feat-grid .feat-card, .folk-tools .folk-tool-card {
+  border-radius: var(--tm-ui-radius);
+  box-shadow: 0 5px 16px rgb(8 6 25 / .14);
+}
+.feat-grid .fc-d { font-size: var(--tm-small); line-height: 1.75; }
+.kt-eyebrow, .folk-eyebrow, .tm-cal-eyebrow, .kt-card-top,
+.tm-reading-label { letter-spacing: normal; text-transform: none; }
+.tm-cal-paper dt, .tm-cal-rule-badge { font-size: var(--tm-caption); letter-spacing: normal; text-transform: none; }
+.tm-context-body h3 { font-size: 1.125rem; margin: 0 0 12px; }
+@media (hover:hover) and (pointer:fine) {
+  .feat-grid .feat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgb(8 6 25 / .2);
+  }
+}
+@media (max-width:760px) {
+  .feat-grid .fc-body { padding: 18px 34px 24px 15px; }
+  .feat-grid .fc-d { font-size: var(--tm-small); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .feat-grid .feat-card, .feat-grid .feat-card:hover { transform: none; transition: none; }
+}
+
+/* 49.13.7: readable long-form birth profiles, scoped to the chart result. */
+#oracleResult .chart-reading-toc{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 30px}
+#oracleResult .chart-reading-toc button{font:inherit;font-size:.875rem;line-height:1.5;text-align:left;min-height:44px;padding:9px 13px;border:1px solid var(--line,#bca46c55);border-radius:12px;background:rgba(199,170,112,.06);color:inherit;cursor:pointer}
+#oracleResult .chart-reading-toc button:hover{background:rgba(199,170,112,.13)}
+#oracleResult .chart-reading-toc button:focus-visible,#oracleResult .chart-reading-block:focus-visible{outline:2px solid var(--tm-focus-ring,#e8d1a2);outline-offset:4px}
+#oracleResult .chart-reading-block{scroll-margin-top:170px;overflow-wrap:anywhere}
+#oracleResult .chart-reading-block>h3{max-width:34em;line-height:1.55;text-wrap:pretty}
+#oracleResult .chart-reading-block>p,#oracleResult .chart-details>p{max-width:72ch;line-height:1.95;margin-block:14px}
+#oracleResult .chart-reading-block>h4{margin-block:24px 8px}
+#oracleResult .chart-reading-block .tm-reading-example{max-width:74ch}
+#oracleResult .chart-reading-block .tm-reading-example h4{margin-top:0}
+#oracleResult .chart-long-reading .kv-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#oracleResult .chart-long-reading .kv{min-width:0}
+@media(max-width:760px){#oracleResult .chart-long-reading .kv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#oracleResult .chart-reading-block{scroll-margin-top:140px}#oracleResult .chart-reading-toc{gap:7px}#oracleResult .chart-reading-toc button{flex:1 1 42%;font-size:.8125rem;padding:10px}#oracleResult .chart-reading-block>p{line-height:1.9}}
+@media(max-width:380px){#oracleResult .chart-long-reading .kv-grid{grid-template-columns:1fr}}

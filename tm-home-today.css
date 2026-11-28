@@ -1,0 +1,65 @@
+/* The daily discovery area and personal avatar, scoped to the homepage shell. */
+.today-discovery{margin:46px 0 32px;--today-gold:#eed29b;--today-muted:#b8adc9;--today-panel:#1c1734;--today-border:rgba(210,185,235,.19)}
+.today-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px;text-align:left}
+.today-eyebrow{display:block;color:var(--gold-bright);font-size:.69rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:9px}
+.today-section-head h2{font:600 clamp(1.65rem,3vw,2.15rem)/1.35 'Noto Serif',serif;color:var(--ink);margin:0}
+.today-section-head>p{max-width:330px;color:var(--today-muted);font-size:.85rem;line-height:1.8;margin:0 0 3px}
+.today-discovery .today-grid{display:grid;grid-template-columns:minmax(260px,.95fr) repeat(2,minmax(0,1fr));gap:16px;margin:0;align-items:stretch}
+.today-discovery .today-grid>.disc-card{--today-accent:#d2b3f3;--today-tint:rgba(176,128,226,.13);position:relative;isolation:isolate;display:grid;grid-template-columns:50px minmax(0,1fr);grid-template-rows:1fr auto;column-gap:17px;row-gap:18px;min-width:0;min-height:195px;height:auto;align-items:start;padding:24px;border:1px solid var(--today-border);border-radius:22px;text-align:left;background:radial-gradient(ellipse at 0 0,var(--today-tint),transparent 78%),linear-gradient(130deg,var(--today-panel),#17142c);box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 6px 20px rgba(7,4,20,.1);animation:none;transition:border-color .2s ease,box-shadow .2s ease}
+.today-discovery .today-grid>.disc-card:last-child{grid-column:auto}
+.today-discovery .today-grid>.disc-card:hover{transform:none;border-color:color-mix(in srgb,var(--today-accent) 50%,transparent);box-shadow:0 10px 28px rgba(7,4,20,.18)}
+.today-discovery .today-grid>.today-year{--today-accent:#eed29b;--today-tint:rgba(194,153,77,.09)}
+.today-discovery .today-grid>.today-dream{--today-accent:#aabff2;--today-tint:rgba(112,149,213,.10)}
+.today-discovery .today-grid>.today-profile{--today-accent:#c6d9c3;--today-tint:rgba(131,172,142,.09)}
+.today-icon{display:grid;place-items:center;width:50px;height:54px;color:var(--today-accent);border:1px solid color-mix(in srgb,var(--today-accent) 23%,transparent);border-radius:16px;background:var(--today-tint)}
+.today-icon svg{width:36px;height:36px}
+.today-card-copy{min-width:0}
+.today-kicker{display:flex;align-items:center;gap:8px;font-size:.62rem;font-weight:600;letter-spacing:.075em;text-transform:uppercase;color:var(--today-accent);line-height:1.6}
+.today-discovery .today-grid .dt{margin:7px 0 8px;color:var(--ink);font:600 clamp(.96rem,1.2vw,1.1rem)/1.5 'Noto Serif',serif}
+.today-discovery .today-grid .ds{margin:0;color:var(--today-muted);font-size:.78rem;line-height:1.8}
+.today-discovery .today-grid .card-actions{grid-column:2;display:flex;width:100%;padding:0;margin:0;align-self:end}
+.today-discovery .today-grid .icon-btn{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;width:100%;min-height:44px;padding:9px 0;border:0;border-top:1px solid var(--today-border);border-radius:0;background:transparent;color:var(--today-accent);font:600 .76rem/1.5 'Be Vietnam Pro',sans-serif;text-align:left;box-shadow:none;cursor:pointer;transition:color .2s ease}
+.today-arrow{width:18px;height:18px;flex:none;transition:transform .2s ease}
+.today-discovery .icon-btn:hover .today-arrow{transform:translateX(3px)}
+.today-discovery .icon-btn:focus-visible{outline:2px solid var(--today-accent);outline-offset:4px;border-radius:4px}
+.today-discovery .today-grid>.today-calendar{--today-accent:var(--today-gold);grid-column:1;grid-row:span 2;display:flex;flex-direction:column;gap:0;padding:28px;background:radial-gradient(ellipse at 85% 10%,rgba(212,175,104,.13),transparent 65%),linear-gradient(145deg,#30263e,#1d192f 75%);border-color:rgba(228,195,137,.33);overflow:hidden}
+.today-calendar:before,.today-calendar:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(234,208,156,.09);border-radius:50%;width:310px;height:310px;right:-174px;top:70px}
+.today-calendar:after{width:250px;height:250px;right:-144px;top:100px}
+.today-calendar-top{display:flex;align-items:center;justify-content:space-between;width:100%;color:var(--today-gold)}
+.today-calendar-top .today-kicker{font-size:.68rem;letter-spacing:.11em}
+.today-dot{width:5px;height:5px;background:var(--today-gold);border-radius:50%;box-shadow:0 0 9px rgba(238,210,155,.35)}
+.today-date{display:flex;flex-direction:column;align-items:center;align-self:center;text-align:center;margin:28px 0 24px}
+.today-date-month{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--today-muted)}
+.today-date time{font:500 clamp(4.8rem,6.7vw,6.5rem)/1.16 'Noto Serif',serif;letter-spacing:-.045em;color:var(--today-gold);font-variant-numeric:lining-nums tabular-nums;margin:3px 0 5px;padding-right:.045em}
+.today-date h3{font:500 1rem/1.6 'Noto Serif',serif;color:var(--ink);margin:0}
+.today-lunar{border-top:1px solid rgba(234,208,156,.17);padding-top:17px;margin:0 0 22px;color:var(--today-muted);font-size:.76rem;line-height:1.9;width:100%}
+.today-discovery .today-grid .today-calendar .card-actions{margin-top:auto;grid-column:auto}
+.today-discovery .today-grid .icon-btn.today-primary{justify-content:center;padding:12px 14px;min-height:46px;border:1px solid rgba(238,210,155,.45);border-radius:12px;color:#2c2130;background:linear-gradient(115deg,#eed7a7,#d4b477);box-shadow:0 4px 14px rgba(9,5,22,.13)}
+.today-discovery .today-primary:hover{filter:brightness(1.06)}
+.today-footnote{color:var(--today-muted);font-size:.69rem;line-height:1.7;margin:14px 0 0;text-align:left}
+.site-head .head-user{border:1px solid rgba(202,179,235,.25);background:rgba(159,130,210,.065);padding-inline:4px 11px;gap:8px}
+.site-head .head-user:hover{border-color:rgba(232,198,129,.65);background:rgba(159,130,210,.12)}
+.site-head .hu-avatar{width:34px;height:34px;border:1px solid rgba(238,210,155,.38);background:linear-gradient(145deg,#6a557f,#30263e);box-shadow:inset 0 1px 0 rgba(255,255,255,.13);color:#f5dfb8}
+.site-head .hu-avatar svg{width:27px;height:27px;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.site-head .hu-avatar svg circle{fill:rgba(245,223,184,.16)}
+.site-head .hu-avatar svg path:nth-of-type(n){fill:none;stroke:currentColor}
+.hu-initials{display:none;font:600 .69rem/1 'Be Vietnam Pro',sans-serif;letter-spacing:.02em}
+#headUser[data-personalized=true] .hu-avatar svg{display:none}
+#headUser[data-personalized=true] .hu-initials{display:block}
+.profile-menu-icon{display:inline-block;flex:none;width:19px;height:19px;vertical-align:-4px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-right:7px}
+html[data-theme=light] .today-discovery{--today-gold:#8b642a;--today-muted:#6b6078;--today-panel:#fffcf8;--today-border:rgba(126,101,154,.2)}
+html[data-theme=light] .today-discovery .today-grid>.disc-card{--today-accent:#785494;--today-tint:rgba(161,121,194,.08);background:radial-gradient(ellipse at 0 0,var(--today-tint),transparent 78%),linear-gradient(130deg,#fffcfa,#f3eef8);box-shadow:inset 0 1px 0 #fff,0 5px 18px rgba(70,44,94,.04)}
+html[data-theme=light] .today-discovery .today-grid>.today-year{--today-accent:#886329;--today-tint:rgba(196,153,79,.1)}
+html[data-theme=light] .today-discovery .today-grid>.today-dream{--today-accent:#526da3;--today-tint:rgba(112,149,213,.09)}
+html[data-theme=light] .today-discovery .today-grid>.today-profile{--today-accent:#527650;--today-tint:rgba(131,172,142,.09)}
+html[data-theme=light] .today-discovery .today-grid>.today-calendar{--today-accent:var(--today-gold);background:radial-gradient(ellipse at 95% 0,rgba(211,169,87,.2),transparent 65%),linear-gradient(145deg,#fff9eb,#f4edf6);border-color:rgba(151,113,51,.32)}
+html[data-theme=light] .today-calendar:before,html[data-theme=light] .today-calendar:after{border-color:rgba(149,114,58,.13)}
+html[data-theme=light] .today-lunar{border-color:rgba(149,114,58,.2)}
+html[data-theme=light] .site-head .head-user{border-color:rgba(126,101,154,.24);background:rgba(161,121,194,.04)}
+html[data-theme=light] .site-head .hu-avatar{background:linear-gradient(145deg,#f3e6cd,#d8c4df);border-color:rgba(145,108,47,.4);color:#745130}
+@media(min-width:1600px){.today-discovery .today-grid>.disc-card{min-height:205px;padding:28px;column-gap:20px}.today-discovery .today-grid>.today-calendar{padding:30px}.today-date{margin:30px 0 26px}.today-discovery .today-grid .ds{font-size:.81rem}}
+@media(max-width:1100px){.today-discovery .today-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.today-discovery .today-grid>.today-calendar{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:minmax(190px,.8fr) minmax(0,1fr);column-gap:28px;padding:24px}.today-calendar-top{grid-column:1/-1}.today-date{grid-column:1;grid-row:2/4;margin:18px 0 0}.today-date time{font-size:5rem}.today-lunar{grid-column:2;align-self:end;border:0;padding:20px 0 0;margin-bottom:18px}.today-discovery .today-grid .today-calendar .card-actions{grid-column:2;margin-bottom:12px}.today-discovery .today-grid>.disc-card{padding:22px;min-height:195px;column-gap:14px}}
+@media(max-width:600px){.today-discovery{margin-top:32px}.today-section-head{display:block;margin-bottom:18px}.today-section-head>p{margin:9px 0 0;font-size:.8rem;max-width:300px}.today-eyebrow{font-size:.61rem;margin-bottom:7px}.today-discovery .today-grid{grid-template-columns:1fr;gap:12px}.today-discovery .today-grid>.disc-card{grid-column:1/-1;grid-template-columns:46px minmax(0,1fr);min-height:0;padding:20px;column-gap:15px;row-gap:12px;border-radius:18px}.today-icon{width:46px;height:50px;border-radius:14px}.today-icon svg{width:33px;height:33px}.today-discovery .today-grid .dt{font-size:1rem;margin:5px 0 7px}.today-discovery .today-grid .ds{font-size:.77rem}.today-discovery .today-grid>.today-calendar{display:flex;gap:0;padding:24px}.today-date{margin:22px 0 20px}.today-date time{font-size:5.3rem}.today-lunar{align-self:auto;width:100%;border-top:1px solid var(--today-border);padding-top:14px;margin-bottom:18px}.today-discovery .today-grid .today-calendar .card-actions{margin:0}.today-footnote{font-size:.65rem}.today-discovery .today-grid .icon-btn{font-size:.73rem}.today-kicker{font-size:.59rem}}
+@media(prefers-reduced-motion:reduce){.today-discovery .disc-card,.today-discovery .icon-btn,.today-arrow{transition:none}.today-discovery .icon-btn:hover .today-arrow{transform:none}}
+html.rm .today-discovery .disc-card,html.rm .today-discovery .icon-btn,html.rm .today-arrow{transition:none}
+html.rm .today-discovery .icon-btn:hover .today-arrow{transform:none}

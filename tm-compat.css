@@ -1,0 +1,59 @@
+/* Romance without raster assets or motion loops; scoped to couples results. */
+#compatResult .compat-romance{position:relative;isolation:isolate;overflow:hidden;padding:clamp(22px,4vw,42px);background:radial-gradient(ellipse at 12% 5%,rgba(202,96,158,.18),transparent 44%),radial-gradient(ellipse at 92% 15%,rgba(155,121,237,.24),transparent 42%),linear-gradient(155deg,#24163e,#1a1537 55%,#23172f);border:1px solid rgba(240,172,196,.29);box-shadow:0 22px 65px rgba(8,4,25,.28),inset 0 1px 0 rgba(255,255,255,.08)}
+.compat-romance:before,.compat-romance:after{position:absolute;z-index:-1;pointer-events:none;font-family:Georgia,serif;color:rgba(246,176,201,.075);line-height:1;content:'♡';font-size:clamp(220px,34vw,420px);transform:rotate(-18deg);top:30px;left:-80px}
+.compat-romance:after{left:auto;right:-85px;top:180px;transform:rotate(16deg);font-size:300px;color:rgba(203,177,255,.06)}
+.compat-romance .result-name{color:#f5d1df;letter-spacing:.015em}
+.compat-romance .compat-head{max-width:720px;margin:24px auto 18px;align-items:center}
+.compat-romance .compat-person .nm{color:#f6e6ef}
+.compat-romance .compat-heart{filter:drop-shadow(0 0 12px rgba(245,144,184,.24))}
+.compat-score-label{text-align:center;color:#d7afcc;text-transform:uppercase;font-size:.72rem;letter-spacing:.15em;margin-top:22px}
+.compat-romance .compat-ring{width:176px;height:176px;margin:12px auto 0;filter:drop-shadow(0 5px 18px rgba(229,128,180,.15))}
+.compat-romance .compat-ring svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.compat-romance .compat-ring .pct{inset:0;width:100%;height:100%;text-align:center;gap:0}
+.compat-romance .compat-ring .pct b{font-size:3.1rem;color:#ffe0eb;letter-spacing:-.06em}
+.compat-romance .compat-ring .pct span{font-size:.72rem;letter-spacing:.08em;color:#d9c5df;margin-top:8px}
+.compat-romance .compat-ring .pct small{color:#eaa8c5;font-size:1rem;margin-top:3px}
+.compat-band{text-align:center;color:#f0c7d8;font-weight:600;margin:7px 0}
+.compat-score-note{max-width:550px;margin:8px auto 20px;text-align:center;color:#c7b7d4;font-size:.78rem;line-height:1.7}
+.compat-romance .scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.compat-metric{padding:18px;border:1px solid rgba(232,167,199,.16);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));min-width:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+.compat-metric-top{display:flex;align-items:center;gap:8px;font-size:.86rem;color:#f4d5e4}
+.compat-metric-icon{width:27px;height:27px;display:grid;place-items:center;background:rgba(232,160,193,.09);border-radius:9px;color:#f2b6d0}
+.compat-metric-value{margin-left:auto;font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums;color:#ffe0eb;white-space:nowrap}
+.compat-metric-value small{font-size:.63rem;color:#bcaacb;font-weight:400;margin-left:3px}
+.compat-metric p{font-size:.8rem;line-height:1.6;color:#d2bfdc;min-height:2.6em;margin:12px 0}
+.compat-meter{height:9px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.16)}
+.compat-meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#a68be4,#e69dbd 60%,#f2ce99);box-shadow:0 0 12px rgba(237,167,194,.25)}
+.compat-metric:nth-child(2) .compat-meter i{background:linear-gradient(90deg,#d9a8c2,#efc88b)}
+.compat-metric:nth-child(3) .compat-meter i{background:linear-gradient(90deg,#8a91dd,#c0a7ee 65%,#edb6d0)}
+.compat-metric-raw{display:block;color:#bba9c9;font-size:.68rem;margin-top:10px;line-height:1.6}
+html[data-theme=light] #compatResult .compat-romance{background:radial-gradient(ellipse at 5% 0,rgba(241,167,195,.25),transparent 50%),linear-gradient(145deg,#fff6f7,#f1ebff);border-color:#dbc1d2;color:#43314c}
+html[data-theme=light] .compat-romance .result-name,html[data-theme=light] .compat-romance .compat-person .nm,html[data-theme=light] .compat-romance .compat-ring .pct b,html[data-theme=light] .compat-metric-top,html[data-theme=light] .compat-metric-value{color:#6d3859}
+html[data-theme=light] .compat-score-label,html[data-theme=light] .compat-band{color:#8f4d70}
+html[data-theme=light] .compat-score-note,html[data-theme=light] .compat-metric p,html[data-theme=light] .compat-metric-raw,html[data-theme=light] .compat-romance .compat-ring .pct span{color:#6d5c79}
+html[data-theme=light] .compat-metric{background:rgba(255,255,255,.58);border-color:#d9c8df}
+html[data-theme=light] .compat-meter{background:rgba(91,57,119,.1)}
+@media(max-width:700px){.compat-romance .scores{grid-template-columns:1fr}.compat-metric{padding:16px}.compat-metric p{min-height:0;margin:8px 0 12px}.compat-romance .compat-person .nm{font-size:.93rem;overflow-wrap:anywhere}.compat-romance .compat-head{gap:10px}.compat-romance .compat-ring{width:160px;height:160px}.compat-romance .compat-ring .pct b{font-size:2.8rem}}
+@media(max-width:700px){.compat-romance .compat-head{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:5px}.compat-romance .compat-person{min-width:0}.compat-romance .compat-person .animal{font-size:2.8rem}.compat-romance .compat-person .sm{font-size:.72rem;line-height:1.7}.compat-romance .compat-heart{font-size:1.3rem}}
+/* Family: warm hearth, shared component rhythm, no romantic heart motif. */
+#famResult .family-warm{position:relative;isolation:isolate;overflow:hidden;padding:clamp(22px,4vw,42px);border:1px solid rgba(231,193,133,.28);background:radial-gradient(ellipse at 7% 0,rgba(226,173,99,.15),transparent 45%),radial-gradient(ellipse at 96% 15%,rgba(119,145,177,.16),transparent 42%),linear-gradient(145deg,#282036,#19182e 55%,#282135);box-shadow:0 22px 65px rgba(8,4,25,.25),inset 0 1px 0 rgba(255,255,255,.07)}
+.family-warm:before{content:'⌂';font-size:360px;top:10px;left:-70px;color:rgba(242,202,145,.045);transform:rotate(-10deg)}
+.family-warm:after{content:'✧';color:rgba(182,204,221,.06)}
+.family-warm .result-name{color:#f0d6a5;text-align:center}
+.family-warm .compat-score-label{color:#d2bb9e;line-height:1.8}
+.family-warm .compat-ring .pct b{color:#f6d9a2}
+.family-warm .compat-ring .pct span{font-size:.68rem;letter-spacing:.05em}
+.family-warm .compat-score-note{color:#c6bdce}
+.family-warm .compat-metric{border-color:rgba(231,193,133,.16)}
+.family-warm .compat-metric-top,.family-warm .compat-metric-value{color:#f2d6a6}
+.family-warm .compat-meter i{background:linear-gradient(90deg,#a39bc7,#d8bd92,#f0d69c)}
+.family-warm .fam-map-wrap{border-radius:22px;border:1px solid rgba(220,192,145,.16);background:radial-gradient(ellipse,rgba(192,156,108,.07),transparent 70%),rgba(9,9,22,.18);margin-top:18px}
+.family-warm .view-toggle{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 0}
+.family-warm .view-toggle button{border-radius:999px}
+.family-warm .fam-matrix{width:100%;border-collapse:separate;border-spacing:5px}
+.family-warm .fam-matrix button{border-radius:12px;min-width:45px;min-height:44px;background:rgba(255,255,255,.035);border:1px solid rgba(226,198,129,.15);font-weight:700}
+.family-warm #famPairDetail>.block{padding:20px;border:1px solid rgba(226,198,129,.18);border-radius:20px;background:rgba(10,9,25,.16);margin-top:22px}
+html[data-theme=light] #famResult .family-warm{background:radial-gradient(ellipse at 5% 0,rgba(238,211,161,.28),transparent 50%),linear-gradient(145deg,#fffaf0,#f0eef8);border-color:#ddd0b6;color:#443a4b}
+html[data-theme=light] .family-warm .result-name,html[data-theme=light] .family-warm .compat-ring .pct b,html[data-theme=light] .family-warm .compat-metric-top,html[data-theme=light] .family-warm .compat-metric-value{color:#795b2f}
+html[data-theme=light] .family-warm .compat-score-label,html[data-theme=light] .family-warm .compat-score-note{color:#73647a}
+@media(max-width:700px){.family-warm .fam-map-wrap{margin-inline:-8px}.family-warm #famPairDetail>.block{padding:14px}.family-warm .compat-ring .pct b{font-size:2.8rem}}
